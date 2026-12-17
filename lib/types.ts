@@ -82,6 +82,7 @@ export interface ProjectDetails {
   pic_id: string | null;
   pic_name: string | null;
   pic_email: string | null;
+  preview_url: string | null;
 }
 
 export interface ProjectRow {
@@ -105,6 +106,7 @@ export interface ProjectRow {
   pic_name: string | null;
   pic_email: string | null;
   periode: string | null;
+  preview_url: string | null;
 }
 
 export type ProjectWithDetails = Project & ProjectDetails;

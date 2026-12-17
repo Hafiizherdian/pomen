@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { addColumnAction } from "@/app/actions";
 import { ProjectStatusSelect } from "@/app/components/project/project-status-select";
 import { getMasterOptions } from "@/lib/master-queries";
+import { ContentPreviewCard } from "@/app/components/project/content-preview";
 
 const inputClass =
   "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-focus";
@@ -94,16 +95,20 @@ async function Board({ params }: { params: Promise<{ slug: string }> }) {
         </div>
       </div>
 
-      {filled.length > 0 && (
-        <dl className="grid gap-x-6 gap-y-3 rounded-xl border border-border bg-surface p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
-          {filled.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-xs text-muted">{label}</dt>
-              <dd className="font-medium">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      <div className="flex flex-col items-start gap-4 lg:flex-row">
+        <ContentPreviewCard id={project.id} value={project.preview_url ?? ""} />
+
+        {filled.length > 0 && (
+          <dl className="grid w-full min-w-0 flex-1 gap-x-6 gap-y-3 rounded-xl border border-border bg-surface p-4 text-sm sm:grid-cols-2 xl:grid-cols-3">
+            {filled.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-xs text-muted">{label}</dt>
+                <dd className="break-words font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
 
       <KanbanBoard projectId={project.id} columns={columns} profiles={profiles} />
     </>

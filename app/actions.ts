@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { pool, withTransaction } from "@/lib/db";
+import { parseInstagramUrl } from "@/lib/instagram";
 import type { TaskInput } from "@/lib/types";
 import { JENIS_KONTEN, PROJECT_STATUSES } from "@/lib/project-config";
 import { listOptionValues } from "@/lib/master-queries";
@@ -316,6 +317,9 @@ export async function updateProjectField(id: string, field: string, value: strin
   } else if (field === "periode") {
     if (!isPeriode(v)) throw new Error("Bulan tidak valid");
     param = v;
+  } else if (field === "preview_url") {
+    param = v ? (parseInstagramUrl(v)?.url ?? null) : null;
+    if (v && !param) throw new Error("Link Instagram tidak valid");
   } else if (field === "pic_id") {
     param = v || null;
     cast = "::uuid";

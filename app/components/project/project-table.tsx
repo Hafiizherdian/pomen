@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight } from "lucide-react";
 
 import { setProjectGroup, updateProjectField } from "@/app/actions";
+import { ContentPreviewButton } from "@/app/components/project/content-preview";
 import { DeleteProjectButton } from "@/app/components/project/delete-project-button";
 import type { Profile, ProjectGroup, ProjectRow } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -248,7 +249,7 @@ export function ProjectTable({
                   </th>
                 );
               })}
-              <th className="sticky top-0 z-10 w-20 bg-default shadow-[0_1px_0_0_var(--border)]" />
+              <th className="sticky top-0 z-10 w-28 bg-default shadow-[0_1px_0_0_var(--border)]" />
             </tr>
           </thead>
           <tbody>
@@ -384,6 +385,11 @@ export function ProjectTable({
 
                   <td className="px-2 py-1.5">
                     <div className="flex items-center gap-1">
+                      <ContentPreviewButton
+                        id={row.id}
+                        name={row.name}
+                        value={row.preview_url ?? ""}
+                      />
                       <Link
                         href={`/projects/${row.slug}`}
                         aria-label="Buka project"
