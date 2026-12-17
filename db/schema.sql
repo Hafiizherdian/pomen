@@ -191,3 +191,7 @@ create index if not exists projects_group_idx on projects(group_id);
 create index if not exists pilar_rows_kind_idx on pilar_rows(kind, position);
 create index if not exists columns_project_idx on columns(project_id, position);
 create index if not exists tasks_column_idx on tasks(column_id, position);
+
+-- Link preview konten (Instagram reel/post).
+alter table projects
+  add column if not exists preview_url text;
