@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { AtSign, Home, LayoutList, Layers, LogOut, ShieldCheck } from "lucide-react";
+import { AtSign, Home, LayoutList, Layers, LogOut, ShieldCheck, PanelLeft, X } from "lucide-react";
 
 import { logout } from "@/app/auth-actions";
 import {
@@ -93,8 +93,8 @@ function NavContent({
 
   return (
     <SidebarContent>
-      {/* MENU UTAMA */}
-      <SidebarGroup>
+      {/* MENU UTAMA (di HP sudah ada di menu bawah) */}
+      <SidebarGroup className="max-md:hidden">
         <SidebarGroupLabel>Menu</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
@@ -117,7 +117,7 @@ function NavContent({
 
       {akunSections.length > 0 && (
         <>
-          <SidebarSeparator />
+          <SidebarSeparator className="max-md:hidden" />
 
           {/* MENU AKUN */}
           <SidebarGroup>
@@ -296,7 +296,11 @@ export function AppSidebar({
               </div>
             </SidebarMenuButton>
 
-            <SidebarTrigger />
+            {/* Ikon dipilih lewat CSS: X di HP, ikon panel di desktop. */}
+            <SidebarTrigger>
+              <X className="size-4 md:hidden" />
+              <PanelLeft className="size-4 max-md:hidden" />
+            </SidebarTrigger>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
@@ -332,7 +336,7 @@ export function AppSidebar({
             <form action={logout}>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton type="submit" tooltip="Keluar">
+                  <SidebarMenuButton type="submit" tooltip="Keluar" className="max-md:text-danger">
                     <LogOut />
                     <span>Keluar</span>
                   </SidebarMenuButton>

@@ -188,6 +188,14 @@ export function Sidebar({
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
+  // false selama hydration, supaya HTML pertama sama dengan hasil server walau
+  // sidebar berada di dalam <Suspense> yang hydrate belakangan.
+  const hydrated = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+
   // Tidak bisa di-collapse
   if (collapsible === "none") {
     return (
@@ -204,20 +212,26 @@ export function Sidebar({
     );
   }
 
-  // Mobile -> Drawer HeroUI v3
-  if (isMobile) {
+  // Mobile -> Drawer HeroUI v3, muncul dari bawah (dibuka dari menu bawah)
+  if (isMobile && hydrated) {
     return (
       <Drawer>
         <Drawer.Backdrop isOpen={openMobile} onOpenChange={setOpenMobile}>
-          <Drawer.Content placement={side}>
+          <Drawer.Content placement="bottom">
             <Drawer.Dialog
               aria-label="Sidebar"
               data-slot="sidebar"
               data-sidebar="sidebar"
               data-mobile="true"
-              className="h-full w-72 max-w-[85vw] rounded-none p-0"
+              className="h-[80dvh] w-full rounded-b-none rounded-t-2xl p-0"
             >
-              <div className="flex h-full w-full flex-col bg-surface text-foreground">
+              <div
+                className="flex h-full min-h-0 w-full flex-col bg-surface pb-[env(safe-area-inset-bottom)] text-foreground"
+                // Tutup panel setelah pindah halaman.
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest("a")) setOpenMobile(false);
+                }}
+              >
                 {children}
               </div>
             </Drawer.Dialog>
@@ -613,7 +627,7 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<"l
 
 const menuButtonSize = {
   sm: "h-7 text-xs",
-  md: "h-8 text-sm",
+  md: "h-8 text-sm max-md:h-11",
   lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
 } as const;
 
@@ -817,7 +831,7 @@ export const SidebarMenuSubButton = React.forwardRef<
       data-active={isActive}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-lg px-2 text-muted outline-none",
+        "flex h-7 max-md:h-10 min-w-0 items-center gap-2 overflow-hidden rounded-lg px-2 text-muted outline-none",
         "transition-colors hover:bg-default hover:text-foreground focus-visible:ring-2 focus-visible:ring-focus active:bg-default/80",
         "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
         "data-[active=true]:bg-accent-soft data-[active=true]:text-accent-soft-foreground",
